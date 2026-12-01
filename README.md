@@ -2,6 +2,10 @@
 
 A JavaFX desktop app that runs SELECT, UPDATE and DELETE queries against a MySQL database using JDBC.
 
+## Why MySQL instead of Azure SQL
+
+This was meant to connect to an Azure SQL Database, but my Azure subscription wouldn't let me create a database. I tried Google Cloud SQL next, but my mobile carrier kept changing my IP address, so the Cloud SQL firewall kept blocking the connection. I switched to a MySQL server running locally. The JDBC code works the same way; only the driver and connection details in `DbConfig.java` changed.
+
 ## Project layout
 
 ```
