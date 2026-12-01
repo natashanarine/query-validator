@@ -11,6 +11,9 @@ import java.util.Properties;
 public final class DbConfig {
 
     // local mysql running on this machine
+    // note: was supposed to be azure sql but my azure subscription wouldn't let me
+    // create a database. tried google cloud sql next but my carrier kept changing my ip
+    // so the firewall kept blocking me, so i had to pivot to mysql
     public static final String HOST     = "127.0.0.1";
     public static final int    PORT     = 3307;
     public static final String DATABASE = "dbo";
