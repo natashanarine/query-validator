@@ -1,0 +1,123 @@
+/* pastel theme for the query window */
+
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-background-color: linear-gradient(to bottom right, #fff0f6, #f1ebff);
+    /* pink focus ring instead of the default blue */
+    -fx-focus-color: #ff8fc0;
+    -fx-faint-focus-color: #ff8fc022;
+}
+
+/* header */
+.title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #c2558f;
+}
+
+.subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #a07cb0;
+}
+
+/* white rounded cards that hold each section */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 18;
+    -fx-padding: 14 16 16 16;
+    -fx-effect: dropshadow(gaussian, #d9b8e655, 18, 0.2, 0, 4);
+}
+
+.section-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8a5ca0;
+}
+
+/* query box */
+.text-field {
+    -fx-background-color: #fff7fb;
+    -fx-background-radius: 14;
+    -fx-border-color: #f6cde2;
+    -fx-border-radius: 14;
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: #5a4563;
+    -fx-prompt-text-fill: #c9a8c9;
+}
+
+.text-field:focused {
+    -fx-border-color: #ff8fc0;
+}
+
+/* pill-shaped pink button */
+.execute-button {
+    -fx-background-color: linear-gradient(to bottom, #ff9ccb, #ff76b3);
+    -fx-background-radius: 20;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #ff76b366, 8, 0.2, 0, 2);
+}
+
+.execute-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #ff8ac1, #ff5fa2);
+}
+
+.execute-button:pressed {
+    -fx-translate-y: 1;
+}
+
+.execute-button:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* results box */
+.text-area {
+    -fx-background-color: #f6cde2;
+    -fx-background-radius: 14;
+    -fx-padding: 1;
+    -fx-text-fill: #5a4563;
+    -fx-prompt-text-fill: #c9a8c9;
+}
+
+.text-area .content {
+    -fx-background-color: #fffafc;
+    -fx-background-radius: 13;
+    -fx-padding: 8;
+}
+
+.text-area:focused {
+    -fx-background-color: #ff8fc0;
+}
+
+/* added by App when a query fails */
+.text-area.error {
+    -fx-text-fill: #c94263;
+}
+
+.text-area.error .content {
+    -fx-background-color: #fff1f4;
+}
+
+/* hide the scroll bar track so only the thumb shows */
+.text-area .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.text-area .scroll-bar .thumb {
+    -fx-background-color: #f3c3db;
+    -fx-background-radius: 6;
+}
+
+.text-area .scroll-bar .increment-button,
+.text-area .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-shape: "";
+}
+
+.footer {
+    -fx-font-size: 11px;
+    -fx-text-fill: #b99bc4;
+}

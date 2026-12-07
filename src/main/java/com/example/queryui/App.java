@@ -31,9 +31,18 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
+        // header
+        Label title = new Label("✿ SQL Query Helper ✿");
+        title.getStyleClass().add("title");
+        Label subtitle = new Label("SELECT, UPDATE or DELETE  ·  connected to " + DbConfig.DATABASE);
+        subtitle.getStyleClass().add("subtitle");
+        VBox header = new VBox(2, title, subtitle);
+        header.setAlignment(Pos.CENTER);
+        header.setPadding(new Insets(0, 0, 14, 0));
+
         // query input
         Label inputLabel = new Label("SQL Query Input");
-        inputLabel.setStyle("-fx-font-weight: bold;");
+        inputLabel.getStyleClass().add("section-label");
 
         queryField = new TextField();
         queryField.setPromptText("Example: SELECT * FROM flights");
@@ -41,18 +50,22 @@ public class App extends Application {
         HBox.setHgrow(queryField, Priority.ALWAYS);    // field stretches to fill the row
 
         executeButton = new Button("Execute");
+        executeButton.getStyleClass().add("execute-button");
         executeButton.setOnAction(event -> runQuery());
 
         // field and button side by side, label above them
         HBox inputRow = new HBox(10, queryField, executeButton);
         inputRow.setAlignment(Pos.CENTER_LEFT);
 
-        VBox top = new VBox(6, inputLabel, inputRow);
-        top.setPadding(new Insets(0, 0, 12, 0));
+        VBox inputCard = new VBox(8, inputLabel, inputRow);
+        inputCard.getStyleClass().add("card");
+
+        VBox top = new VBox(header, inputCard);
+        top.setPadding(new Insets(0, 0, 14, 0));
 
         // results
         Label resultsLabel = new Label("Query Results");
-        resultsLabel.setStyle("-fx-font-weight: bold;");
+        resultsLabel.getStyleClass().add("section-label");
 
         resultsArea = new TextArea();
         resultsArea.setEditable(false);
@@ -61,16 +74,27 @@ public class App extends Application {
         resultsArea.setPromptText("Results and error messages appear here.");
         VBox.setVgrow(resultsArea, Priority.ALWAYS);   // results box grows with the window
 
-        VBox center = new VBox(6, resultsLabel, resultsArea);
+        VBox center = new VBox(8, resultsLabel, resultsArea);
+        center.getStyleClass().add("card");
 
-        // input section on top, results take the rest of the space
+        Label footer = new Label("tip: press Enter to run your query");
+        footer.getStyleClass().add("footer");
+        BorderPane.setAlignment(footer, Pos.CENTER);
+        BorderPane.setMargin(footer, new Insets(10, 0, 0, 0));
+
+        // header + input on top, results take the rest of the space
         BorderPane root = new BorderPane();
-        root.setPadding(new Insets(12));
+        root.setPadding(new Insets(18, 20, 14, 20));
         root.setTop(top);
         root.setCenter(center);
+        root.setBottom(footer);
+
+        Scene scene = new Scene(root, 900, 640);
+        // colors, rounded corners etc. live in src/main/resources/com/example/queryui/styles.css
+        scene.getStylesheets().add(App.class.getResource("styles.css").toExternalForm());
 
         stage.setTitle("JavaFX Database Query UI");
-        stage.setScene(new Scene(root, 900, 600));
+        stage.setScene(scene);
         stage.setMinWidth(600);
         stage.setMinHeight(400);
         stage.show();
@@ -87,6 +111,7 @@ public class App extends Application {
         // read the text on the UI thread before handing it to the background thread
         String sql = queryField.getText();
         setBusy(true);
+        resultsArea.getStyleClass().remove("error");
         resultsArea.setText("Running query...");
 
         // call() runs on the background thread
@@ -102,7 +127,9 @@ public class App extends Application {
             resultsArea.setText(task.getValue());
             setBusy(false);
         });
+        // "error" style class tints the results box red-pink (see styles.css)
         task.setOnFailed(event -> {
+            resultsArea.getStyleClass().add("error");
             resultsArea.setText(describeError(task.getException()));
             setBusy(false);
         });
