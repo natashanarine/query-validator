@@ -2,6 +2,8 @@
 
 A JavaFX desktop app that runs SELECT, UPDATE and DELETE queries against a MySQL database using JDBC.
 
+![The query window showing results from the flights table](docs/screenshot.png)
+
 ## Database
 
 The app connects to the class Azure Database for MySQL server, `cis3270db.mysql.database.azure.com`, and uses the team 2 database, `group2`. That database has two tables:
@@ -17,12 +19,16 @@ An earlier version used a MySQL server running on this computer, because my own 
 query-validator/
 ├── pom.xml                      Maven build file (JavaFX, MySQL driver, run plugin)
 ├── db.properties.example        Template for db.properties (holds the DB password, not in git)
-└── src/main/java/com/example/queryui/
-    ├── App.java                 JavaFX UI: input field, Execute button, results area
-    ├── DbConfig.java            Connection details (Azure host, port, database, login; read from db.properties)
-    ├── DatabaseService.java     JDBC: opens the connection and runs the query
-    ├── QueryValidator.java      Allows only SELECT, UPDATE, DELETE; one statement at a time
-    └── ResultFormatter.java     Turns a ResultSet into a text table
+├── docs/screenshot.png          Screenshot used in this README
+└── src/main/
+    ├── java/com/example/queryui/
+    │   ├── App.java             JavaFX UI: input field, Execute button, results area
+    │   ├── DbConfig.java        Connection details (Azure host, port, database, login; read from db.properties)
+    │   ├── DatabaseService.java JDBC: opens the connection and runs the query
+    │   ├── QueryValidator.java  Allows only SELECT, UPDATE, DELETE; one statement at a time
+    │   └── ResultFormatter.java Turns a ResultSet into a text table
+    └── resources/com/example/queryui/
+        └── styles.css           Colors, fonts and rounded corners for the window
 ```
 
 ## Requirements
