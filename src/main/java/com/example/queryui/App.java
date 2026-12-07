@@ -18,9 +18,11 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
-// main window - type a query, hit execute/enter, results show below
+// main window - type a query, hit execute/enter, results show below.
+// JavaFX creates the window and calls start() to build it.
 public class App extends Application {
 
+    // does the validating + running; this class only handles the UI
     private final DatabaseService databaseService = new DatabaseService();
 
     private TextField queryField;
@@ -36,11 +38,12 @@ public class App extends Application {
         queryField = new TextField();
         queryField.setPromptText("Example: SELECT * FROM flights");
         queryField.setOnAction(event -> runQuery());   // enter key runs it too
-        HBox.setHgrow(queryField, Priority.ALWAYS);
+        HBox.setHgrow(queryField, Priority.ALWAYS);    // field stretches to fill the row
 
         executeButton = new Button("Execute");
         executeButton.setOnAction(event -> runQuery());
 
+        // field and button side by side, label above them
         HBox inputRow = new HBox(10, queryField, executeButton);
         inputRow.setAlignment(Pos.CENTER_LEFT);
 
@@ -53,12 +56,14 @@ public class App extends Application {
 
         resultsArea = new TextArea();
         resultsArea.setEditable(false);
+        // monospaced so the text table from ResultFormatter lines up in columns
         resultsArea.setFont(Font.font("Monospaced", 13));
         resultsArea.setPromptText("Results and error messages appear here.");
-        VBox.setVgrow(resultsArea, Priority.ALWAYS);
+        VBox.setVgrow(resultsArea, Priority.ALWAYS);   // results box grows with the window
 
         VBox center = new VBox(6, resultsLabel, resultsArea);
 
+        // input section on top, results take the rest of the space
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(12));
         root.setTop(top);
@@ -72,16 +77,19 @@ public class App extends Application {
         queryField.requestFocus();
     }
 
-    // run on a background thread so the UI doesn't freeze
+    // run on a background thread so the UI doesn't freeze.
+    // talking to Azure can take a second or more; doing it on the UI thread would lock up the window.
     private void runQuery() {
         if (executeButton.isDisabled()) {
             return; // already running
         }
 
+        // read the text on the UI thread before handing it to the background thread
         String sql = queryField.getText();
         setBusy(true);
         resultsArea.setText("Running query...");
 
+        // call() runs on the background thread
         Task<String> task = new Task<>() {
             @Override
             protected String call() throws Exception {
@@ -100,10 +108,12 @@ public class App extends Application {
         });
 
         Thread worker = new Thread(task, "query-worker");
+        // daemon = closing the window doesn't wait for a running query to finish
         worker.setDaemon(true);
         worker.start();
     }
 
+    // disable the button while a query runs so it can't be started twice
     private void setBusy(boolean busy) {
         executeButton.setDisable(busy);
         executeButton.setText(busy ? "Running..." : "Execute");
@@ -111,9 +121,11 @@ public class App extends Application {
 
     // readable error text for the results box
     private String describeError(Throwable error) {
+        // rejected by QueryValidator - never reached the database
         if (error instanceof IllegalArgumentException) {
             return "Validation error: " + error.getMessage();
         }
+        // the database or connection failed (bad table name, syntax error, wrong password...)
         if (error instanceof SQLException sqlError) {
             return "Database error (SQLState " + sqlError.getSQLState()
                     + ", error code " + sqlError.getErrorCode() + "):\n"

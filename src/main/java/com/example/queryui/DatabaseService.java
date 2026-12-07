@@ -11,21 +11,25 @@ public final class DatabaseService {
 
     // validate -> run -> return output text
     // throws IllegalArgumentException for bad queries, SQLException if the db call fails
+    // (App catches both and shows them in the results box)
     public String execute(String rawInput) throws SQLException {
+        // rejected queries stop here, before connecting
         QueryValidator.ValidatedQuery query = QueryValidator.validate(rawInput);
         long startTime = System.nanoTime();
 
-        // auto closes connection + statement
+        // auto closes connection + statement, even if the query fails.
+        // a new connection per query keeps it simple and survives dropped connections
         try (Connection connection = openConnection();
              Statement statement = connection.createStatement()) {
 
             String body;
             if (query.type() == QueryValidator.QueryType.SELECT) {
+                // executeQuery returns rows
                 try (ResultSet resultSet = statement.executeQuery(query.sql())) {
                     body = ResultFormatter.format(resultSet);
                 }
             } else {
-                // update/delete just give a row count
+                // update/delete just give a row count (executeUpdate returns it)
                 int affected = statement.executeUpdate(query.sql());
                 body = affected + (affected == 1 ? " row" : " rows") + " affected.";
             }
@@ -37,7 +41,8 @@ public final class DatabaseService {
         }
     }
 
-    // wrap connection errors w/ a hint about what to check
+    // wrap connection errors w/ a hint about what to check.
+    // keeps the original state, code and cause so the real error still shows
     private Connection openConnection() throws SQLException {
         try {
             return DriverManager.getConnection(DbConfig.jdbcUrl(), DbConfig.USERNAME, DbConfig.PASSWORD);

@@ -15,6 +15,7 @@ public final class ResultFormatter {
     // longer values get cut off with ...
     private static final int MAX_COLUMN_WIDTH = 40;
 
+    // only static methods, so no objects needed
     private ResultFormatter() {
     }
 
@@ -22,12 +23,15 @@ public final class ResultFormatter {
         ResultSetMetaData meta = rs.getMetaData();
         int columnCount = meta.getColumnCount();
 
+        // jdbc columns start at 1, arrays at 0 - hence c + 1.
+        // getColumnLabel so aliases show (e.g. "COUNT(*) AS total" -> "total")
         String[] headers = new String[columnCount];
         for (int c = 0; c < columnCount; c++) {
             headers[c] = meta.getColumnLabel(c + 1);
         }
 
-        // read rows, nulls show as "NULL"
+        // read rows, nulls show as "NULL".
+        // all rows are read first because column widths depend on every value
         List<String[]> rows = new ArrayList<>();
         boolean truncated = false;
         while (rs.next()) {
@@ -52,10 +56,11 @@ public final class ResultFormatter {
             }
         }
 
+        // header, separator line, then the rows
         StringBuilder out = new StringBuilder();
         appendLine(out, headers, widths);
         for (int c = 0; c < columnCount; c++) {
-            out.append("-".repeat(widths[c] + 2));
+            out.append("-".repeat(widths[c] + 2));   // +2 for the space on each side of a cell
             if (c < columnCount - 1) {
                 out.append('+');
             }
@@ -72,6 +77,7 @@ public final class ResultFormatter {
         return out.toString();
     }
 
+    // one table line: " value | value | value "
     private static void appendLine(StringBuilder out, String[] cells, int[] widths) {
         for (int c = 0; c < cells.length; c++) {
             out.append(' ').append(fit(cells[c], widths[c])).append(' ');
@@ -82,7 +88,7 @@ public final class ResultFormatter {
         out.append('\n');
     }
 
-    // pad or cut to exactly width chars
+    // pad or cut to exactly width chars so the columns line up
     private static String fit(String text, int width) {
         String shown = (text.length() > width) ? text.substring(0, width - 3) + "..." : text;
         return shown + " ".repeat(width - shown.length());

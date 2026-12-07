@@ -17,14 +17,14 @@
   </properties>
 
   <dependencies>
-    <!-- javafx -->
+    <!-- javafx ui controls (not bundled with the jdk since java 11) -->
     <dependency>
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-controls</artifactId>
       <version>${javafx.version}</version>
     </dependency>
 
-    <!-- mysql jdbc driver -->
+    <!-- mysql jdbc driver - the part of jdbc that actually talks to the mysql server -->
     <dependency>
       <groupId>com.mysql</groupId>
       <artifactId>mysql-connector-j</artifactId>
@@ -40,7 +40,7 @@
         <version>3.13.0</version>
       </plugin>
 
-      <!-- mvn javafx:run -->
+      <!-- mvn javafx:run - starts App with javafx set up -->
       <plugin>
         <groupId>org.openjfx</groupId>
         <artifactId>javafx-maven-plugin</artifactId>
