@@ -34,7 +34,7 @@ public class App extends Application {
         inputLabel.setStyle("-fx-font-weight: bold;");
 
         queryField = new TextField();
-        queryField.setPromptText("Example: SELECT * FROM dbo.Students");
+        queryField.setPromptText("Example: SELECT * FROM flights");
         queryField.setOnAction(event -> runQuery());   // enter key runs it too
         HBox.setHgrow(queryField, Priority.ALWAYS);
 

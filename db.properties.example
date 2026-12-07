@@ -1,1 +1,7 @@
+# Copy this file to db.properties (git ignores it) and fill in the password.
+host=cis3270db.mysql.database.azure.com
+port=3306
+username=dbooker8
 password=your-password
+# your team's database (team 2)
+database=

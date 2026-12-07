@@ -44,7 +44,7 @@ public final class DatabaseService {
         } catch (SQLException e) {
             throw new SQLException(
                     "Could not connect to the database. Check the host, database, username and password "
-                            + "in DbConfig.java, and that the MySQL server is running.\n"
+                            + "in db.properties, and that your network can reach the Azure MySQL server.\n"
                             + e.getMessage(),
                     e.getSQLState(),
                     e.getErrorCode(),
